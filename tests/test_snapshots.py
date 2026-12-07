@@ -77,3 +77,40 @@ def test_packaged_demo_import_has_explicit_coverage(tmp_path):
     assert len(result.raw["data"]) == 22
     assert result.time_basis == "file_saved_approx"
     assert result.received_at.year == 2026
+
+
+@pytest.mark.parametrize("remove_all", [False, True])
+def test_coverage_requires_its_declared_responses(tmp_path, remove_all):
+    from routes_analyze.errors import SnapshotError
+    from routes_analyze.snapshots import SnapshotStore, import_demo
+
+    store = SnapshotStore(tmp_path)
+    folder = import_demo(store)
+    path = folder / "manifest.json"
+    manifest = json.loads(path.read_text())
+    manifest["records"] = (
+        []
+        if remove_all
+        else [r for r in manifest["records"] if r["command"] != "getStationForecasts.php"]
+    )
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(SnapshotError):
+        store.load()
+
+
+@pytest.mark.parametrize("bad_metadata", ["latest_encoding", "timestamp_overflow"])
+def test_corrupt_metadata_is_a_typed_error(tmp_path, raw_response, bad_metadata):
+    from routes_analyze.errors import SnapshotError
+    from routes_analyze.snapshots import SnapshotStore
+
+    store = SnapshotStore(tmp_path)
+    folder = store.publish([record(raw_response)], {})
+    if bad_metadata == "latest_encoding":
+        (tmp_path / "latest").write_bytes(b"\xff")
+    else:
+        path = folder / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["records"][0]["started_at"] = "0001-01-01T00:00:00+01:00"
+        path.write_text(json.dumps(manifest))
+    with pytest.raises(SnapshotError):
+        store.load()

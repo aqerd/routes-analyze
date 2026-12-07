@@ -93,7 +93,12 @@ def sync_data(
 ) -> None:
     """Явно получить выбранный набор данных с городского портала."""
     try:
-        day = date.fromisoformat(service_date) if service_date else datetime.now(CITY_TIME).date()
+        if service_date is None:
+            day = datetime.now(CITY_TIME).date()
+        else:
+            day = date.fromisoformat(service_date)
+            if day.isoformat() != service_date:
+                raise ValueError("noncanonical date")
     except ValueError:
         raise ConfigurationError("Дата расписания должна иметь формат YYYY-MM-DD") from None
     configuration = settings.Settings.from_env()

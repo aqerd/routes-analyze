@@ -84,6 +84,25 @@ def test_provider_failure_has_no_traceback_or_token(tmp_path, monkeypatch):
     assert "private-value" not in result.output and "Traceback" not in result.output
 
 
+@pytest.mark.parametrize("day", ["20261207", "2026-W50-1", "", "2026-02-30"])
+def test_sync_requires_exact_calendar_date_before_network(tmp_path, monkeypatch, day):
+    from routes_analyze import settings
+
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(200, json={"r": "fail", "reason": "not requested"})
+
+    monkeypatch.setenv("EKATRANS_CLIENT_TOKEN", "token")
+    monkeypatch.setattr(
+        settings, "create_http_client", lambda: httpx.Client(transport=httpx.MockTransport(handler))
+    )
+    result = invoke(tmp_path, "data", "sync", "--route", "2306", "--station", "513", "--date", day)
+    assert result.exit_code == 2
+    assert not seen
+
+
 @pytest.mark.parametrize("outside_route", [False, True])
 def test_collection_failure_does_not_replace_latest(tmp_path, raw_response, outside_route):
     from routes_analyze.collection import collect

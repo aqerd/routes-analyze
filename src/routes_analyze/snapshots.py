@@ -52,6 +52,25 @@ def _stamp(value: Any) -> datetime:
     return stamp.astimezone(UTC)
 
 
+def _validate_coverage(coverage: dict, records: Sequence[Fetched]) -> None:
+    requirements = [
+        ("route_detail_ids", {"getRouteById.php"}, "id", int),
+        ("station_ids", {"getStationForecasts.php"}, "sid", int),
+        ("device_codes", {"getVehicleForecasts.php", "getVehicleInfo.php"}, "deviceCode", str),
+        ("service_dates", {"getStationSchedulesFull.php"}, "date", str),
+    ]
+    for field, commands, parameter, value_type in requirements:
+        declared = coverage.get(field, [])
+        if not isinstance(declared, list) or any(
+            type(value) is not value_type or not value or (value_type is int and value < 1)
+            for value in declared
+        ):
+            raise SnapshotError(f"Некорректное покрытие: {field}")
+        actual = {r.params.get(parameter) for r in records if r.command in commands}
+        if not set(declared).issubset(actual):
+            raise SnapshotError(f"Снимок не содержит ответов для заявленного покрытия: {field}")
+
+
 @dataclass(frozen=True)
 class Snapshot:
     path: Path
@@ -78,6 +97,7 @@ def _read_snapshot(folder: Path) -> Snapshot:
             or manifest.get("region_id") != REGION_ID
             or not isinstance(manifest.get("coverage"), dict)
             or not isinstance(manifest.get("records"), list)
+            or not manifest["records"]
         ):
             raise SnapshotError("Неподдерживаемая структура, версия или регион снимка")
         records = []
@@ -113,8 +133,9 @@ def _read_snapshot(folder: Path) -> Snapshot:
             )
             decode_fetched(fetched)  # проверяем схему даже ещё не просмотренных записей
             records.append(fetched)
+        _validate_coverage(manifest["coverage"], records)
         return Snapshot(folder, manifest, tuple(records))
-    except (OSError, ValueError, KeyError, TypeError, SchemaError) as exc:
+    except (OSError, ValueError, OverflowError, KeyError, TypeError, SchemaError) as exc:
         raise SnapshotError("Снимок повреждён, неполон или не соответствует схеме данных") from exc
 
 
@@ -124,12 +145,12 @@ class SnapshotStore:
 
     def load(self) -> Snapshot:
         try:
-            name = (self.root / "latest").read_text().strip()
+            name = (self.root / "latest").read_text(encoding="utf-8").strip()
         except FileNotFoundError as exc:
             raise MissingDataError(
                 "Нет снимка данных. Выполните data import-demo или data sync."
             ) from exc
-        except OSError as exc:
+        except (OSError, UnicodeError) as exc:
             raise SnapshotError("Не удалось прочитать указатель latest") from exc
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise SnapshotError("Некорректный указатель latest")
