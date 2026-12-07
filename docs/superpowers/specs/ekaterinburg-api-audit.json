@@ -1,0 +1,620 @@
+{
+  "title": "Проверка API общественного транспорта Екатеринбурга",
+  "generated_at": "2026-12-07T12:37:44.133685+05:00",
+  "scope": "Разовая техническая проверка; не проверка полноты городского покрытия, точности прогнозов или разрешения на использование.",
+  "source": {
+    "portal": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/",
+    "configuration": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/localConfig.js",
+    "client_bundle": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/index.e474fec6f454ac6a5f03.js",
+    "endpoint": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+    "http_method": "POST",
+    "region_id": 66002,
+    "region_name": "Екатеринбург",
+    "transport_security": "TLS certificate validation enabled; system curl used",
+    "access": "No account registration or personal developer key was needed in these probes. Requests used a value distributed in the public web client; that does not establish an open-data license. Client token and synthetic request UID intentionally omitted."
+  },
+  "summary": {
+    "stop_records": 1596,
+    "unique_stop_ids": 1596,
+    "stops_with_missing_coordinates": 0,
+    "routes_returned": 102,
+    "routes_by_type": {
+      "bus": 66,
+      "trolleybus": 14,
+      "tram": 22
+    },
+    "forecast_station_id": 513,
+    "station_forecast_records": 22,
+    "station_forecast_distinct_device_codes": 22,
+    "full_schedule_points_route_84": 54,
+    "full_schedule_intervals_route_84": 0,
+    "vehicle_downstream_forecast_records": 16,
+    "snapshot_response_count": 16
+  },
+  "checks": [
+    {
+      "method": "getRegions.php",
+      "params": {},
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 1,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:32:23.901119+05:00",
+      "response_file": "responses/getRegions-response.json",
+      "sha256": "72da7b8d78d5aefc15a65c3b8893b73540211b9579d9a266d795d12cf1649436"
+    },
+    {
+      "method": "getStations.php",
+      "params": {},
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 1596,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:32:24.350056+05:00",
+      "response_file": "responses/getStations-response.json",
+      "sha256": "cb366c600be62a1c665cc96156b3c2ca90ed2d330c80f999052d4ebe2ed1932a"
+    },
+    {
+      "method": "getRoutes.php",
+      "params": {},
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 102,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:32:44.061954+05:00",
+      "response_file": "responses/getRoutes-response.json",
+      "sha256": "b68d117cd4147b1ca56e6b5bef95f399c383c7773ece9d0b405f2987b1052876"
+    },
+    {
+      "method": "getRouteById.php",
+      "params": {
+        "id": 1492
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "name",
+        "shortName",
+        "number",
+        "fromStation",
+        "toStation",
+        "type",
+        "subroutes",
+        "companyName",
+        "price",
+        "id"
+      ],
+      "response_saved_at": "2026-12-07T12:33:20.950487+05:00",
+      "response_file": "responses/getRouteById-1492-response.json",
+      "sha256": "4e57c3de39d2d2905054d157fb43f9e164ebef50e5e53708188be9b51bd709a0"
+    },
+    {
+      "method": "getRouteById.php",
+      "params": {
+        "id": 2306
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "name",
+        "shortName",
+        "number",
+        "fromStation",
+        "toStation",
+        "type",
+        "subroutes",
+        "companyName",
+        "price",
+        "id"
+      ],
+      "response_saved_at": "2026-12-07T12:35:38.164154+05:00",
+      "response_file": "responses/getRouteById-2306-response.json",
+      "sha256": "99c8d8d68bdc16ebddf51e0f09a6d2fdab3632a2b95cdf4a49e62c6eaf92d505"
+    },
+    {
+      "method": "getRouteById.php",
+      "params": {
+        "id": 2161
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "name",
+        "shortName",
+        "number",
+        "fromStation",
+        "toStation",
+        "type",
+        "subroutes",
+        "companyName",
+        "price",
+        "id"
+      ],
+      "response_saved_at": "2026-12-07T12:35:38.235917+05:00",
+      "response_file": "responses/getRouteById-2161-response.json",
+      "sha256": "71a55a8caa0993809641dd5aac213f927035c1c89389320e0e46cf7560a4dd32"
+    },
+    {
+      "method": "getRouteById.php",
+      "params": {
+        "id": 10036
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "name",
+        "shortName",
+        "number",
+        "fromStation",
+        "toStation",
+        "type",
+        "subroutes",
+        "companyName",
+        "price",
+        "id"
+      ],
+      "response_saved_at": "2026-12-07T12:35:39.254789+05:00",
+      "response_file": "responses/getRouteById-10036-response.json",
+      "sha256": "c27f9270635b8287fee50403d33ac2e1c74c6c3e52f16f6ec3cd7c0ac3414381"
+    },
+    {
+      "method": "getStationForecasts.php",
+      "params": {
+        "sid": 513
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 22,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:33:43.934283+05:00",
+      "response_file": "responses/getStationForecasts-513-response.json",
+      "sha256": "8ec70ec93eb64f6943fec7980c88c804d87fa24eb835bfd2cdbd158097ac95b4"
+    },
+    {
+      "method": "getStationRoutes.php",
+      "params": {
+        "sid": 513
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 18,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:33:44.010998+05:00",
+      "response_file": "responses/getStationRoutes-513-response.json",
+      "sha256": "8666a8fb92c0131cf19d3c846b8b048fdd56d53675873dda1d74cb9952ce6730"
+    },
+    {
+      "method": "getSubrouteNodes.php",
+      "params": {
+        "subrouteId": 3684
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 328,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:34:24.097418+05:00",
+      "response_file": "responses/getSubrouteNodes-3684-response.json",
+      "sha256": "caacc7883b41e50c53f5124edee0ea225baadf41612f5bbe7ad6bca756615e59"
+    },
+    {
+      "method": "getVehiclesAnimation.php",
+      "params": {
+        "rids": [
+          2306
+        ],
+        "curk": ""
+      },
+      "assessment": "invalid_parameter_type: curk must follow client numeric type; excluded from capability conclusions",
+      "http_status": 200,
+      "application_status": "fail",
+      "reason": "server error",
+      "data_type": "NoneType",
+      "data_count": null,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:34:23.494625+05:00",
+      "response_file": "responses/getVehiclesAnimation-2306-response.json",
+      "sha256": "47e7fef1269f452e0f5738e4dc26302d183ac5464889935a449a682968901c24"
+    },
+    {
+      "method": "getVehiclesAnimation.php",
+      "params": {
+        "rids": [
+          2306
+        ],
+        "curk": 0
+      },
+      "assessment": "valid_client_shape; server returned fail",
+      "http_status": 200,
+      "application_status": "fail",
+      "reason": "server error",
+      "data_type": "NoneType",
+      "data_count": null,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:35:09.344555+05:00",
+      "response_file": "responses/getVehiclesAnimation-2306-curk0-response.json",
+      "sha256": "47e7fef1269f452e0f5738e4dc26302d183ac5464889935a449a682968901c24"
+    },
+    {
+      "method": "getStationSchedules.php",
+      "params": {
+        "sid": 513,
+        "rid": 2306,
+        "date": "ISO datetime rather than client YYYY-MM-DD"
+      },
+      "assessment": "wrong_date_format; empty result not evidence of missing schedules",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 0,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:34:23.882323+05:00",
+      "response_file": "responses/getStationSchedules-513-2306-response.json",
+      "sha256": "1ec42750603a049b682ddf7e4cbb741d5c0f857ebd2e2e9a6920edb0e86a92d7"
+    },
+    {
+      "method": "getStationSchedulesFull.php",
+      "params": {
+        "sid": 513,
+        "rnum": "84",
+        "rtype": "А",
+        "date": "2026-12-07"
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "type",
+        "points",
+        "intervals"
+      ],
+      "response_saved_at": "2026-12-07T12:35:10.400117+05:00",
+      "response_file": "responses/getStationSchedulesFull-513-84-response.json",
+      "sha256": "3649e3e6777e96b34787c7fff4abf00a337cf6a9d36d871d3974ce6338030285"
+    },
+    {
+      "method": "getVehicleForecasts.php",
+      "params": {
+        "deviceCode": "4200442"
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "list",
+      "data_count": 16,
+      "data_keys": null,
+      "response_saved_at": "2026-12-07T12:35:09.744272+05:00",
+      "response_file": "responses/getVehicleForecasts-sample-vehicle-response.json",
+      "sha256": "52a4d7a90e536f6a5663f4955f941dfba04c35536645d66296eef89e5363b70c"
+    },
+    {
+      "method": "getVehicleInfo.php",
+      "params": {
+        "deviceCode": "4200442"
+      },
+      "assessment": "valid",
+      "http_status": 200,
+      "application_status": "ok",
+      "reason": null,
+      "data_type": "dict",
+      "data_count": null,
+      "data_keys": [
+        "deviceCode",
+        "vehicle",
+        "currentSubroute",
+        "order"
+      ],
+      "response_saved_at": "2026-12-07T12:36:07.942870+05:00",
+      "response_file": "responses/getVehicleInfo-sample-vehicle-response.json",
+      "sha256": "43c986e811949763bb37c18b3e09b5defa266d8a9f78009dc2bd4f7e60bfac7c"
+    }
+  ],
+  "route_checks": [
+    {
+      "id": 1492,
+      "short_name": "А-043",
+      "subroute_count": 2,
+      "subroutes": [
+        {
+          "id": 3684,
+          "name": "Переезд (Поселок Северка)",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 12,
+          "geometry_point_count": 328
+        },
+        {
+          "id": 3685,
+          "name": "Железнодорожный вокзал",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 14,
+          "geometry_point_count": 393
+        }
+      ],
+      "missing_stop_ids": []
+    },
+    {
+      "id": 2306,
+      "short_name": "А-84",
+      "subroute_count": 4,
+      "subroutes": [
+        {
+          "id": 4105,
+          "name": "Горбольница № 7",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 28,
+          "geometry_point_count": 192
+        },
+        {
+          "id": 4110,
+          "name": "Радиоколледж",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 25,
+          "geometry_point_count": 131
+        },
+        {
+          "id": 4108,
+          "name": "ТРЦ Мега",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 28,
+          "geometry_point_count": 198
+        },
+        {
+          "id": 4109,
+          "name": "Горбольница № 7",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 24,
+          "geometry_point_count": 127
+        }
+      ],
+      "missing_stop_ids": []
+    },
+    {
+      "id": 2161,
+      "short_name": "Тб-25",
+      "subroute_count": 5,
+      "subroutes": [
+        {
+          "id": 2282,
+          "name": "Орджоникидзевское депо",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 30,
+          "geometry_point_count": 186
+        },
+        {
+          "id": 2163,
+          "name": "Крауля",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 31,
+          "geometry_point_count": 156
+        },
+        {
+          "id": 2166,
+          "name": "Крауля",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 23,
+          "geometry_point_count": 145
+        },
+        {
+          "id": 2283,
+          "name": "40 лет ВЛКСМ",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 32,
+          "geometry_point_count": 205
+        },
+        {
+          "id": 2161,
+          "name": "40 лет ВЛКСМ",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 22,
+          "geometry_point_count": 147
+        }
+      ],
+      "missing_stop_ids": []
+    },
+    {
+      "id": 10036,
+      "short_name": "Тм-1",
+      "subroute_count": 16,
+      "subroutes": [
+        {
+          "id": 10042,
+          "name": "Волгоградская",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 8,
+          "geometry_point_count": 83
+        },
+        {
+          "id": 10047,
+          "name": "Вторчермет",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 10,
+          "geometry_point_count": 50
+        },
+        {
+          "id": 10030,
+          "name": "Вторчермет",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 22,
+          "geometry_point_count": 133
+        },
+        {
+          "id": 10040,
+          "name": "Западное депо",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 12,
+          "geometry_point_count": 128
+        },
+        {
+          "id": 10045,
+          "name": "Фрунзе",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 10,
+          "geometry_point_count": 71
+        },
+        {
+          "id": 10050,
+          "name": "Фрунзе",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 18,
+          "geometry_point_count": 142
+        },
+        {
+          "id": 10036,
+          "name": "Вторчермет",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 27,
+          "geometry_point_count": 191
+        },
+        {
+          "id": 10043,
+          "name": "Вторчермет",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 20,
+          "geometry_point_count": 110
+        },
+        {
+          "id": 10048,
+          "name": "Южное депо",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 19,
+          "geometry_point_count": 155
+        },
+        {
+          "id": 10041,
+          "name": "Академика Парина",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 11,
+          "geometry_point_count": 113
+        },
+        {
+          "id": 10046,
+          "name": "Академика Парина",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 18,
+          "geometry_point_count": 128
+        },
+        {
+          "id": 10051,
+          "name": "Южное депо",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 10,
+          "geometry_point_count": 80
+        },
+        {
+          "id": 10029,
+          "name": "Западное депо",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 22,
+          "geometry_point_count": 160
+        },
+        {
+          "id": 10037,
+          "name": "Академика Парина",
+          "is_main": true,
+          "forward_direction": false,
+          "station_count": 27,
+          "geometry_point_count": 195
+        },
+        {
+          "id": 10044,
+          "name": "Академика Парина",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 19,
+          "geometry_point_count": 134
+        },
+        {
+          "id": 10049,
+          "name": "Вторчермет",
+          "is_main": false,
+          "forward_direction": false,
+          "station_count": 10,
+          "geometry_point_count": 53
+        }
+      ],
+      "missing_stop_ids": []
+    }
+  ],
+  "model_findings": [
+    "Use getRouteById.data.subroutes[].stations[] for stop order; points[] and getSubrouteNodes return geometry, not stop identifiers.",
+    "The name Площадь 1905 года corresponds to four stop IDs in this snapshot: 513, 512, 10513, 10511. Do not merge solely by name.",
+    "routeTypeId 1=bus, 2=trolleybus, 4=tram in the observed catalog.",
+    "All sampled subroutes have forwardDirection=false despite differing stop sequences. Do not infer direction from this flag; preserve subrouteId and ordered stops.",
+    "getRouteById for tram 1 returned 16 variants, including non-main variants. Their inclusion requires explicit service and schedule handling.",
+    "Station forecasts include routeId, subrouteId, deviceCode and relative arrivalTimeInSec; vehicle forecasts contain stid and relative arrt.",
+    "Convert relative predictions using response receipt time; snapshots from different times must not be treated as simultaneous. Upstream observation freshness and actual prediction accuracy remain unverified.",
+    "Vehicle info includes order.currentTrip.id and subroute identifiers, but currentSubroute was null in this sample.",
+    "Full schedule uses date YYYY-MM-DD, Cyrillic rtype А, rnum and sid. Points must be sorted by parsed service-day time before use; order in the response is not chronological.",
+    "Schedule point id and scheduleElementId are not assumed equivalent to currentTrip.id. Linking scheduled trips across stops remains to be verified."
+  ],
+  "limitations": [
+    "No published open-use license, API contract or rate limit was verified.",
+    "Catalog counts describe this response, not proven complete coverage of all city services.",
+    "Vehicle animation endpoint returned HTTP 200 with r=fail and reason=server error even with the current client parameter shape; GPS coordinates are not verified.",
+    "Predictions associated with device codes do not by themselves prove fresh vehicle telemetry.",
+    "Successful requests are a point-in-time result and do not establish service reliability."
+  ],
+  "recommended_next_step": "Design the data model and a minimal API adapter with snapshots, separate static and prediction models, and explicit unknown or stale data handling. Resolve terms of use before committing to ongoing data collection."
+}
