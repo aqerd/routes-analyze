@@ -40,11 +40,12 @@ make docker-arrivals
 
 | Команды | Назначение |
 |---|---|
+| `run` | Общий запуск CLI, по умолчанию справка; полная команда через `ARGS` |
 | `demo`, `inspect`, `sync` | Демонстрация, проверка снимка, явное обновление |
 | `stops`, `routes`, `route`, `arrivals` | Поиск остановок, каталог, варианты маршрута, прогноз |
 | `lint`, `format`, `format-check`, `test`, `check` | Проверки качества; `format` изменяет форматирование |
 | `build` | Wheel в `dist/` |
-| `docker-build`, `docker-config`, `docker-help` | Образ, проверка Compose без вывода переменных, справка CLI |
+| `docker-build`, `docker-config`, `docker-help`, `docker-run` | Образ, проверка Compose без вывода переменных, справка и общий запуск CLI |
 | `docker-demo`, `docker-inspect`, `docker-sync`, `docker-stops`, `docker-routes`, `docker-route`, `docker-arrivals` | Те же операции через контейнер |
 
 Основные переменные:
@@ -78,6 +79,7 @@ make sync ARGS='--route 2306 --station 513 --date 2026-12-07'
 make route ROUTE_ID=2161
 make inspect ENV_FILE=./experiment.env
 make test ARGS='-q'
+make run ARGS='routes list --type tram'
 ```
 
 Для прямого локального запуска с тем же окружением:
