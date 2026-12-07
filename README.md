@@ -7,14 +7,16 @@
 Нужны uv и Python 3.12 (uv может установить Python автоматически):
 
 ```sh
-uv sync --frozen
-uv run routes-analyze data import-demo
-uv run routes-analyze data inspect
-uv run routes-analyze stops search "Площадь 1905 года"
-uv run routes-analyze routes list --type bus
-uv run routes-analyze routes show 2306
-uv run routes-analyze arrivals 513
+uv sync --frozen --no-editable
+uv run --no-editable routes-analyze data import-demo
+uv run --no-editable routes-analyze data inspect
+uv run --no-editable routes-analyze stops search "Площадь 1905 года"
+uv run --no-editable routes-analyze routes list --type bus
+uv run --no-editable routes-analyze routes show 2306
+uv run --no-editable routes-analyze arrivals 513
 ```
+
+В командах используется обычная установка пакета (`--no-editable`): в проверяемом окружении macOS служебные `.pth` получали флаг hidden, и Python пропускал editable-пакет. Правила cache-keys отслеживают изменения исходников и ресурсов для пересборки.
 
 После первоначальной установки демонстрация не обращается в сеть. Она содержит реальные ответы аудита 7 декабря 2026 года: 1 596 остановок, каталог 102 маршрутов, подробности четырёх маршрутов, прогнозы остановки 513 и расписание автобуса №84. Каждый импорт создаёт отдельный снимок и сохраняет прежние наборы.
 
@@ -41,7 +43,7 @@ Live-команде требуется значение поля `t`, котор
 
 ```sh
 export EKATRANS_CLIENT_TOKEN='<текущее значение t>'
-uv run routes-analyze data sync --route 2306 --station 513
+uv run --no-editable routes-analyze data sync --route 2306 --station 513
 ```
 
 Для Compose можно скопировать `.env.example` в `.env` и заполнить `EKATRANS_CLIENT_TOKEN`, либо экспортировать переменную перед запуском:
@@ -57,7 +59,7 @@ docker compose run --rm app data sync --route 2306 --station 513
 Глобальная опция `--data-dir` указывается перед командой:
 
 ```sh
-uv run routes-analyze --data-dir ./experiment-data data import-demo
+uv run --no-editable routes-analyze --data-dir ./experiment-data data import-demo
 ```
 
 ## Устройство
@@ -80,9 +82,9 @@ TLS проверяется через системное хранилище се
 ## Проверки
 
 ```sh
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest
+uv run --no-editable ruff check .
+uv run --no-editable ruff format --check .
+uv run --no-editable pytest
 docker compose config
 ```
 
