@@ -47,7 +47,9 @@ def user_errors(function):
 @app.callback()
 def main(
     ctx: typer.Context,
-    data_dir: Annotated[Path, typer.Option(help="Каталог снимков данных")] = Path("data"),
+    data_dir: Annotated[
+        Path, typer.Option(envvar="DATA_DIR", help="Каталог снимков данных")
+    ] = Path("data"),
 ) -> None:
     """Общественный транспорт Екатеринбурга: каталоги, расписания и прогнозы."""
     ctx.obj = SnapshotStore(data_dir)
@@ -85,10 +87,10 @@ def inspect_data(ctx: typer.Context) -> None:
 @user_errors
 def sync_data(
     ctx: typer.Context,
-    route: Annotated[int, typer.Option(min=1, help="ID маршрута, не его номер")],
-    station: Annotated[int, typer.Option(min=1, help="ID остановки")],
+    route: Annotated[int, typer.Option(min=1, envvar="ROUTE_ID", help="ID маршрута, не его номер")],
+    station: Annotated[int, typer.Option(min=1, envvar="STATION_ID", help="ID остановки")],
     service_date: Annotated[
-        str | None, typer.Option("--date", help="День расписания YYYY-MM-DD")
+        str | None, typer.Option("--date", envvar="SERVICE_DATE", help="День расписания YYYY-MM-DD")
     ] = None,
 ) -> None:
     """Явно получить выбранный набор данных с городского портала."""
@@ -102,16 +104,27 @@ def sync_data(
     except ValueError:
         raise ConfigurationError("Дата расписания должна иметь формат YYYY-MM-DD") from None
     configuration = settings.Settings.from_env()
-    with settings.create_http_client() as http:
-        client = EkaterinburgClient(http, configuration.client_token)
-        path = collect(client, ctx.obj, route, station, day)
+    with settings.create_http_client(configuration) as http:
+        client = EkaterinburgClient(
+            http, configuration.client_token, endpoint=configuration.api_url
+        )
+        path = collect(
+            client,
+            ctx.obj,
+            route,
+            station,
+            day,
+            interval_seconds=configuration.request_interval_seconds,
+        )
     typer.echo(f"Новый снимок сохранён: {path}")
     typer.echo(f"День расписания: {day}; прогнозы — на момент сетевых запросов.")
 
 
 @stops_app.command("search")
 @user_errors
-def search_stops(ctx: typer.Context, query: str) -> None:
+def search_stops(
+    ctx: typer.Context, query: Annotated[str, typer.Argument(envvar="STOP_QUERY")]
+) -> None:
     """Найти все совпадения названия; ID различают посадочные площадки."""
     stops = read(ctx, "getStations.php", {}).data
     matches = [stop for stop in stops if query.strip().casefold() in stop.name.casefold()]
@@ -124,7 +137,9 @@ def search_stops(ctx: typer.Context, query: str) -> None:
 @user_errors
 def list_routes(
     ctx: typer.Context,
-    mode: Annotated[TransportMode | None, typer.Option("--type", help="Вид транспорта")] = None,
+    mode: Annotated[
+        TransportMode | None, typer.Option("--type", envvar="TRANSPORT_TYPE", help="Вид транспорта")
+    ] = None,
 ) -> None:
     """Показать каталог: bus, trolleybus, tram или unknown."""
     routes = read(ctx, "getRoutes.php", {}).data
@@ -136,7 +151,9 @@ def list_routes(
 
 @routes_app.command("show")
 @user_errors
-def show_route(ctx: typer.Context, route_id: Annotated[int, typer.Argument(min=1)]) -> None:
+def show_route(
+    ctx: typer.Context, route_id: Annotated[int, typer.Argument(min=1, envvar="ROUTE_ID")]
+) -> None:
     """Показать все варианты маршрута и порядок остановок."""
     details = read(ctx, "getRouteById.php", {"id": route_id}).data
     typer.echo(f"{details.route.number}: {details.route.name}; вариантов: {len(details.variants)}")
@@ -149,7 +166,9 @@ def show_route(ctx: typer.Context, route_id: Annotated[int, typer.Argument(min=1
 
 @app.command("arrivals")
 @user_errors
-def arrivals(ctx: typer.Context, stop_id: Annotated[int, typer.Argument(min=1)]) -> None:
+def arrivals(
+    ctx: typer.Context, stop_id: Annotated[int, typer.Argument(min=1, envvar="STATION_ID")]
+) -> None:
     """Показать прогнозы именно на момент сохранённого снимка."""
     result = read(ctx, "getStationForecasts.php", {"sid": stop_id})
     received = result.received_at.astimezone(CITY_TIME)

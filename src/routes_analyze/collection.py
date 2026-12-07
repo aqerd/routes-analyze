@@ -18,7 +18,8 @@ def collect(
     stop_id: int,
     service_date: date,
     *,
-    pause: Callable[[], None] = lambda: time.sleep(1),
+    pause: Callable[[], None] | None = None,
+    interval_seconds: float = 1.0,
 ) -> Path:
     positive_id(route_id)
     positive_id(stop_id)
@@ -26,7 +27,10 @@ def collect(
 
     def receive(operation: Callable[[], Fetched]) -> Fetched:
         if records:
-            pause()
+            if pause is None:
+                time.sleep(interval_seconds)
+            else:
+                pause()
         record = operation()
         records.append(record)
         return record

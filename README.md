@@ -4,16 +4,15 @@
 
 ## Быстрый запуск без сети
 
-Нужны uv и Python 3.12 (uv может установить Python автоматически):
+Нужны make, uv и Python 3.12 (uv может установить Python автоматически):
 
 ```sh
-uv sync --frozen --no-editable
-uv run --no-editable routes-analyze data import-demo
-uv run --no-editable routes-analyze data inspect
-uv run --no-editable routes-analyze stops search "Площадь 1905 года"
-uv run --no-editable routes-analyze routes list --type bus
-uv run --no-editable routes-analyze routes show 2306
-uv run --no-editable routes-analyze arrivals 513
+make install
+make demo
+make inspect
+make stops
+make route
+make arrivals
 ```
 
 В командах используется обычная установка пакета (`--no-editable`): в проверяемом окружении macOS служебные `.pth` получали флаг hidden, и Python пропускал editable-пакет. Правила cache-keys отслеживают изменения исходников и ресурсов для пересборки.
@@ -25,41 +24,90 @@ uv run --no-editable routes-analyze arrivals 513
 ## Docker Compose
 
 ```sh
-docker compose build
-docker compose run --rm app data import-demo
-docker compose run --rm app data inspect
-docker compose run --rm app stops search "Площадь 1905 года"
-docker compose run --rm app routes show 2306
-docker compose run --rm app arrivals 513
+make docker-build
+make docker-demo
+make docker-inspect
+make docker-stops
+make docker-route
+make docker-arrivals
 ```
 
-Данные находятся в `./data` на хосте. Контейнер запускает одну команду и завершается; отдельного сервера нет. Офлайн-команды не требуют `.env`.
+Данные находятся в каталоге `DATA_DIR` на хосте (по умолчанию `./data`). Контейнер запускает одну команду и завершается; отдельного сервера нет. Make создаёт отсутствующий `.env` из примера; рабочий токен для офлайн-команд не требуется.
+
+## Makefile и .env
+
+`make` и `make help` показывают команды без обращения в сеть. `make env` создаёт `.env` только при отсутствии файла и не перезаписывает существующие значения. `make install` также подготавливает этот файл.
+
+| Команды | Назначение |
+|---|---|
+| `demo`, `inspect`, `sync` | Демонстрация, проверка снимка, явное обновление |
+| `stops`, `routes`, `route`, `arrivals` | Поиск остановок, каталог, варианты маршрута, прогноз |
+| `lint`, `format`, `format-check`, `test`, `check` | Проверки качества; `format` изменяет форматирование |
+| `build` | Wheel в `dist/` |
+| `docker-build`, `docker-config`, `docker-help` | Образ, проверка Compose без вывода переменных, справка CLI |
+| `docker-demo`, `docker-inspect`, `docker-sync`, `docker-stops`, `docker-routes`, `docker-route`, `docker-arrivals` | Те же операции через контейнер |
+
+Основные переменные:
+
+| Переменная | По умолчанию |
+|---|---|
+| `DATA_DIR` | `./data` |
+| `APP_IMAGE` | `routes-analyze:dev` |
+| `ROUTE_ID`, `STATION_ID` | `2306`, `513` — внутренние ID сервиса |
+| `STOP_QUERY` | `Площадь 1905 года` |
+| `TRANSPORT_TYPE` | Пусто — все типы; можно `bus`, `trolleybus`, `tram` |
+| `SERVICE_DATE` | Пусто — текущая дата Екатеринбурга |
+| `EKATRANS_API_URL` | HTTPS-обработчик городского портала из `.env.example` |
+| `EKATRANS_CLIENT_TOKEN` | Пусто в примере; требуется для live-сбора |
+| `EKATRANS_CONNECT_TIMEOUT_SECONDS` | `10` |
+| `EKATRANS_READ_TIMEOUT_SECONDS` | `30` — также тайм-аут записи/пула HTTPX |
+| `EKATRANS_REQUEST_INTERVAL_SECONDS` | `1`; допустим 0, тайм-ауты строго положительные |
+
+Регион 66002 и часовой пояс Екатеринбурга остаются фиксированными. Значения NaN/Inf, отрицательные интервалы, нулевые тайм-ауты и некорректный URL отклоняются до запросов.
+
+`uv --env-file` и Compose читают dotenv сами: Make не выполняет `.env` как Makefile или shell-скрипт. Явные аргументы имеют приоритет над окружением; экспортированные переменные и переменные командной строки make имеют приоритет над dotenv.
+
+```sh
+make stops ARGS='"Драмтеатр"'
+make routes ARGS='--type tram'
+make route ARGS='2161'
+make arrivals ARGS='512'
+make sync ARGS='--route 2306 --station 513 --date 2026-12-07'
+make route ROUTE_ID=2161
+make inspect ENV_FILE=./experiment.env
+make test ARGS='-q'
+```
+
+Для прямого локального запуска с тем же окружением:
+
+```sh
+uv run --env-file .env --no-editable routes-analyze stops search "Драмтеатр"
+```
 
 ## Явное получение текущих данных
 
 Источник — [городской транспортный портал Екатеринбурга](https://маршрут.екатеринбург.рф/), регион `66002`. Внутренний интерфейс обнаружен в публичном коде портала; это не подтверждает наличие открытой лицензии. Условия использования и лимиты требуют отдельного уточнения у оператора. Фонового сбора и автоматических повторов в приложении нет.
 
-Live-команде требуется значение поля `t`, которое распространяется в текущем публичном веб-клиенте портала. Приложение не извлекает его из JavaScript автоматически. Для локального запуска экспортируйте его:
+Live-команде требуется значение поля `t`, которое распространяется в текущем публичном веб-клиенте портала. Приложение не извлекает его из JavaScript автоматически. Запишите его в `EKATRANS_CLIENT_TOKEN` локального `.env`:
 
 ```sh
-export EKATRANS_CLIENT_TOKEN='<текущее значение t>'
-uv run --no-editable routes-analyze data sync --route 2306 --station 513
+make sync
 ```
 
-Для Compose можно скопировать `.env.example` в `.env` и заполнить `EKATRANS_CLIENT_TOKEN`, либо экспортировать переменную перед запуском:
+Для Compose используется тот же `.env`:
 
 ```sh
-docker compose run --rm app data sync --route 2306 --station 513
+make docker-sync
 ```
 
-`--route` принимает **ID**, а не номер маршрута. Сбор выполняет пять последовательных запросов: остановки, каталог маршрутов, выбранный маршрут, прогноз остановки, расписание выбранного маршрута. Между запросами — пауза 1 секунду; это настройка приложения, не заявленный лимит города.
+`--route` принимает **ID**, а не номер маршрута. Сбор выполняет пять последовательных запросов: остановки, каталог маршрутов, выбранный маршрут, прогноз остановки, расписание выбранного маршрута. Пауза между запросами задаётся в `.env`; это настройка приложения, не заявленный лимит города.
 
 `--date YYYY-MM-DD` меняет только день расписания; прогноз остаётся текущим на момент запроса. При ошибке сбор не заменяет предыдущий снимок. При HTTP 429 приложение останавливается и сообщает Retry-After, если он указан.
 
 Глобальная опция `--data-dir` указывается перед командой:
 
 ```sh
-uv run --no-editable routes-analyze --data-dir ./experiment-data data import-demo
+uv run --env-file .env --no-editable routes-analyze --data-dir ./experiment-data data import-demo
 ```
 
 ## Устройство
@@ -82,10 +130,8 @@ TLS проверяется через системное хранилище се
 ## Проверки
 
 ```sh
-uv run --no-editable ruff check .
-uv run --no-editable ruff format --check .
-uv run --no-editable pytest
-docker compose config
+make check
+make docker-config
 ```
 
 Тесты используют реальные сохранённые ответы и HTTPX MockTransport; обычный набор тестов не требует работающего API. В установленный wheel входят демонстрационные ресурсы. Live-проверка выполняется отдельно.

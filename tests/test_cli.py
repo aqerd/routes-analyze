@@ -73,7 +73,7 @@ def test_provider_failure_has_no_traceback_or_token(tmp_path, monkeypatch):
     monkeypatch.setattr(
         settings,
         "create_http_client",
-        lambda: httpx.Client(
+        lambda *_: httpx.Client(
             transport=httpx.MockTransport(
                 lambda _: httpx.Response(200, json={"r": "fail", "reason": "private-value"})
             )
@@ -96,11 +96,66 @@ def test_sync_requires_exact_calendar_date_before_network(tmp_path, monkeypatch,
 
     monkeypatch.setenv("EKATRANS_CLIENT_TOKEN", "token")
     monkeypatch.setattr(
-        settings, "create_http_client", lambda: httpx.Client(transport=httpx.MockTransport(handler))
+        settings,
+        "create_http_client",
+        lambda *_: httpx.Client(transport=httpx.MockTransport(handler)),
     )
     result = invoke(tmp_path, "data", "sync", "--route", "2306", "--station", "513", "--date", day)
     assert result.exit_code == 2
     assert not seen
+
+
+def test_environment_defaults_and_explicit_data_directory(tmp_path, monkeypatch):
+    from routes_analyze.cli import app
+
+    monkeypatch.chdir(tmp_path)
+    data = tmp_path / "data with spaces"
+    env = {
+        "DATA_DIR": str(data),
+        "ROUTE_ID": "2306",
+        "STATION_ID": "513",
+        "STOP_QUERY": "Площадь 1905 года",
+        "TRANSPORT_TYPE": "bus",
+    }
+    runner = CliRunner()
+    assert runner.invoke(app, ["data", "import-demo"], env=env).exit_code == 0
+    assert (data / "latest").exists()
+    for args, expected in [
+        (["stops", "search"], "Площадь 1905 года"),
+        (["routes", "show"], "4105"),
+        (["routes", "list"], "043"),
+        (["arrivals"], "Исторический"),
+    ]:
+        result = runner.invoke(app, args, env=env)
+        assert result.exit_code == 0, result.output
+        assert expected in result.output
+    explicit = tmp_path / "explicit"
+    assert (
+        runner.invoke(app, ["--data-dir", str(explicit), "data", "import-demo"], env=env).exit_code
+        == 0
+    )
+    assert (explicit / "latest").exists()
+
+
+def test_sync_passes_configured_endpoint(tmp_path, monkeypatch):
+    from routes_analyze import settings
+
+    seen = []
+
+    def handler(request):
+        seen.append(str(request.url))
+        return httpx.Response(200, json={"r": "fail", "reason": "unavailable"})
+
+    monkeypatch.setenv("EKATRANS_CLIENT_TOKEN", "token")
+    monkeypatch.setenv("EKATRANS_API_URL", "https://example.test/transport.php")
+    monkeypatch.setattr(
+        settings,
+        "create_http_client",
+        lambda *args: httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    result = invoke(tmp_path, "data", "sync", "--route", "2306", "--station", "513")
+    assert result.exit_code == 1
+    assert seen == ["https://example.test/transport.php?getStations.php"]
 
 
 @pytest.mark.parametrize("outside_route", [False, True])
