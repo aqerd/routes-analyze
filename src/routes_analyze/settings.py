@@ -49,6 +49,8 @@ class Settings:
                 and not parsed.password
                 and not parsed.query
                 and not parsed.fragment
+                and "?" not in endpoint
+                and "#" not in endpoint
             )
             _ = parsed.port  # проверяем корректность порта, не выводя адрес
         except ValueError:

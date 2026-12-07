@@ -44,6 +44,8 @@ def test_settings_load_overrides_and_http_timeouts(monkeypatch):
         ("EKATRANS_API_URL", "http://example.test/api"),
         ("EKATRANS_API_URL", "https://secret:token@example.test/api"),
         ("EKATRANS_API_URL", "https://example.test/api?token=secret"),
+        ("EKATRANS_API_URL", "https://example.test/api?"),
+        ("EKATRANS_API_URL", "https://example.test/api#"),
     ],
 )
 def test_bad_configuration_is_rejected_without_values(monkeypatch, name, value):
