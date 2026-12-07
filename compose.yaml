@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: routes-analyze:dev
+    environment:
+      EKATRANS_CLIENT_TOKEN: ${EKATRANS_CLIENT_TOKEN:-}
+    volumes:
+      - ./data:/app/data
+    entrypoint: ["routes-analyze", "--data-dir", "/app/data"]
+    command: ["--help"]

@@ -87,7 +87,10 @@ def _read_snapshot(folder: Path) -> Snapshot:
                 raise SnapshotError("Некорректная запись manifest")
             _check_params(item["params"])
             content = _relative_file(folder, item["file"]).read_bytes()
-            if len(content) != item["bytes"] or hashlib.sha256(content).hexdigest() != item["sha256"]:
+            if (
+                len(content) != item["bytes"]
+                or hashlib.sha256(content).hexdigest() != item["sha256"]
+            ):
                 raise SnapshotError("Контрольная сумма или размер ответа не совпадает")
             envelope = json.loads(content)
             if not isinstance(envelope, dict) or envelope.get("r") != "ok":
@@ -185,7 +188,9 @@ class SnapshotStore:
             os.replace(pointer, self.root / "latest")
             return final
         except (OSError, ValueError, TypeError, SchemaError) as exc:
-            raise SnapshotError("Не удалось сохранить снимок; предыдущий latest не заменён") from exc
+            raise SnapshotError(
+                "Не удалось сохранить снимок; предыдущий latest не заменён"
+            ) from exc
         finally:
             if pending is not None and pending.exists():
                 shutil.rmtree(pending)

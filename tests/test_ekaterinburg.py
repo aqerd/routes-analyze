@@ -107,4 +107,9 @@ def test_timeout_and_empty_forecast():
     with pytest.raises(TransportError) as raised:
         make_client(timeout).get_stops()
     assert "test-token" not in str(raised.value)
-    assert make_client(lambda _: httpx.Response(200, json={"r": "ok", "data": []})).get_stop_arrivals(513).data == ()
+    assert (
+        make_client(lambda _: httpx.Response(200, json={"r": "ok", "data": []}))
+        .get_stop_arrivals(513)
+        .data
+        == ()
+    )

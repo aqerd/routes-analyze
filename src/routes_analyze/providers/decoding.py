@@ -228,8 +228,7 @@ def decode_data(command: str, value: Any, params: dict) -> Any:
     if command not in parsers:
         raise SchemaError("Неизвестная команда данных")
     return tuple(
-        parsers[command](item, f"data[{i}]")
-        for i, item in enumerate(sequence(value, "data"))
+        parsers[command](item, f"data[{i}]") for i, item in enumerate(sequence(value, "data"))
     )
 
 

@@ -69,7 +69,13 @@ class EkaterinburgClient:
         try:
             return decode_fetched(
                 Fetched(
-                    envelope.get("data"), command, params, started, received, self.endpoint, envelope
+                    envelope.get("data"),
+                    command,
+                    params,
+                    started,
+                    received,
+                    self.endpoint,
+                    envelope,
                 )
             )
         except SchemaError as exc:

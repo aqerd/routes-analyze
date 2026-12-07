@@ -6,7 +6,13 @@ import pytest
 def test_stop_rejects_invalid_identity_and_coordinates():
     from routes_analyze.models import Stop
 
-    for stop_id, lat, lng in [(True, 56.0, 60.0), (0, 56.0, 60.0), (1, float("nan"), 60), (1, 91, 60), (1, 56, 181)]:
+    for stop_id, lat, lng in [
+        (True, 56.0, 60.0),
+        (0, 56.0, 60.0),
+        (1, float("nan"), 60),
+        (1, 91, 60),
+        (1, 56, 181),
+    ]:
         with pytest.raises(ValueError):
             Stop(stop_id, "Остановка", lat, lng)
 
