@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "region_id": 66002,
+  "batch_id": "demo-20261207",
+  "created_at": "2026-12-07T12:37:44.133685+05:00",
+  "coverage": {
+    "route_detail_ids": [
+      1492,
+      2306,
+      2161,
+      10036
+    ],
+    "station_ids": [
+      513
+    ],
+    "device_codes": [
+      "4200442"
+    ],
+    "service_dates": [
+      "2026-12-07"
+    ]
+  },
+  "records": [
+    {
+      "command": "getStations.php",
+      "params": {},
+      "started_at": "2026-12-07T12:32:24.350056+05:00",
+      "received_at": "2026-12-07T12:32:24.350056+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getStations-response.json",
+      "sha256": "cb366c600be62a1c665cc96156b3c2ca90ed2d330c80f999052d4ebe2ed1932a",
+      "bytes": 237599
+    },
+    {
+      "command": "getRoutes.php",
+      "params": {},
+      "started_at": "2026-12-07T12:32:44.061954+05:00",
+      "received_at": "2026-12-07T12:32:44.061954+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getRoutes-response.json",
+      "sha256": "b68d117cd4147b1ca56e6b5bef95f399c383c7773ece9d0b405f2987b1052876",
+      "bytes": 28949
+    },
+    {
+      "command": "getRouteById.php",
+      "params": {
+        "id": 1492
+      },
+      "started_at": "2026-12-07T12:33:20.950487+05:00",
+      "received_at": "2026-12-07T12:33:20.950487+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getRouteById-1492-response.json",
+      "sha256": "4e57c3de39d2d2905054d157fb43f9e164ebef50e5e53708188be9b51bd709a0",
+      "bytes": 28002
+    },
+    {
+      "command": "getRouteById.php",
+      "params": {
+        "id": 2306
+      },
+      "started_at": "2026-12-07T12:35:38.164154+05:00",
+      "received_at": "2026-12-07T12:35:38.164154+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getRouteById-2306-response.json",
+      "sha256": "99c8d8d68bdc16ebddf51e0f09a6d2fdab3632a2b95cdf4a49e62c6eaf92d505",
+      "bytes": 34252
+    },
+    {
+      "command": "getRouteById.php",
+      "params": {
+        "id": 2161
+      },
+      "started_at": "2026-12-07T12:35:38.235917+05:00",
+      "received_at": "2026-12-07T12:35:38.235917+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getRouteById-2161-response.json",
+      "sha256": "71a55a8caa0993809641dd5aac213f927035c1c89389320e0e46cf7560a4dd32",
+      "bytes": 44450
+    },
+    {
+      "command": "getRouteById.php",
+      "params": {
+        "id": 10036
+      },
+      "started_at": "2026-12-07T12:35:39.254789+05:00",
+      "received_at": "2026-12-07T12:35:39.254789+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getRouteById-10036-response.json",
+      "sha256": "c27f9270635b8287fee50403d33ac2e1c74c6c3e52f16f6ec3cd7c0ac3414381",
+      "bytes": 96798
+    },
+    {
+      "command": "getStationForecasts.php",
+      "params": {
+        "sid": 513
+      },
+      "started_at": "2026-12-07T12:33:43.934283+05:00",
+      "received_at": "2026-12-07T12:33:43.934283+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getStationForecasts-513-response.json",
+      "sha256": "8ec70ec93eb64f6943fec7980c88c804d87fa24eb835bfd2cdbd158097ac95b4",
+      "bytes": 7717
+    },
+    {
+      "command": "getStationSchedulesFull.php",
+      "params": {
+        "sid": 513,
+        "rnum": "84",
+        "rtype": "А",
+        "date": "2026-12-07"
+      },
+      "started_at": "2026-12-07T12:35:10.400117+05:00",
+      "received_at": "2026-12-07T12:35:10.400117+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getStationSchedulesFull-513-84-response.json",
+      "sha256": "3649e3e6777e96b34787c7fff4abf00a337cf6a9d36d871d3974ce6338030285",
+      "bytes": 20890
+    },
+    {
+      "command": "getVehicleForecasts.php",
+      "params": {
+        "deviceCode": "4200442"
+      },
+      "started_at": "2026-12-07T12:35:09.744272+05:00",
+      "received_at": "2026-12-07T12:35:09.744272+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getVehicleForecasts-sample-vehicle-response.json",
+      "sha256": "52a4d7a90e536f6a5663f4955f941dfba04c35536645d66296eef89e5363b70c",
+      "bytes": 1882
+    },
+    {
+      "command": "getVehicleInfo.php",
+      "params": {
+        "deviceCode": "4200442"
+      },
+      "started_at": "2026-12-07T12:36:07.942870+05:00",
+      "received_at": "2026-12-07T12:36:07.942870+05:00",
+      "source": "https://xn--80axnakf7a.xn--80acgfbsl1azdqr.xn--p1ai/php/apiRequest.php",
+      "time_basis": "file_saved_approx",
+      "file": "responses/getVehicleInfo-sample-vehicle-response.json",
+      "sha256": "43c986e811949763bb37c18b3e09b5defa266d8a9f78009dc2bd4f7e60bfac7c",
+      "bytes": 831
+    }
+  ]
+}

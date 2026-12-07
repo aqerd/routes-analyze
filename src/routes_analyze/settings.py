@@ -1,9 +1,11 @@
 """Конфигурация live-режима; для чтения снимка не требуется."""
 
 import os
+import ssl
 from dataclasses import dataclass
 
 import httpx
+import truststore
 
 from routes_analyze.errors import ConfigurationError
 
@@ -21,4 +23,11 @@ class Settings:
 
 
 def create_http_client() -> httpx.Client:
-    return httpx.Client(timeout=httpx.Timeout(30.0, connect=10.0), follow_redirects=False)
+    context = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    if ca_file := os.environ.get("SSL_CERT_FILE"):
+        context.load_verify_locations(cafile=ca_file)
+    return httpx.Client(
+        verify=context,
+        timeout=httpx.Timeout(30.0, connect=10.0),
+        follow_redirects=False,
+    )
