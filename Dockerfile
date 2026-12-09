@@ -15,6 +15,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
+COPY experiments ./experiments
 
 ENV PATH="/opt/venv/bin:$PATH"
 ENTRYPOINT ["routes-analyze"]

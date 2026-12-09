@@ -14,7 +14,27 @@ services:
       STOP_QUERY: ${STOP_QUERY-Площадь 1905 года}
       TRANSPORT_TYPE: ${TRANSPORT_TYPE:-}
       SERVICE_DATE: ${SERVICE_DATE:-}
+      FROM_STOP_ID: ${FROM_STOP_ID-513}
+      TO_STOP_ID: ${TO_STOP_ID-507}
+      ROUTING_MODE: ${ROUTING_MODE-fastest}
+      ROUTING_TRANSFER_BUFFER_SECONDS: ${ROUTING_TRANSFER_BUFFER_SECONDS-120}
+      ROUTING_HORIZON_SECONDS: ${ROUTING_HORIZON_SECONDS-10800}
+      ROUTING_MAX_FORECAST_AGE_SECONDS: ${ROUTING_MAX_FORECAST_AGE_SECONDS-120}
+      ROUTING_MAX_CONTEXT_SKEW_SECONDS: ${ROUTING_MAX_CONTEXT_SKEW_SECONDS-300}
+      ROUTING_MAX_VEHICLES: ${ROUTING_MAX_VEHICLES-50}
     volumes:
       - ${DATA_DIR:-./data}:/app/data
     entrypoint: ["routes-analyze"]
     command: ["--help"]
+
+  experiments:
+    build: .
+    image: ${APP_IMAGE:-routes-analyze:dev}
+    profiles: [experiments]
+    environment:
+      EXPERIMENT_OUTPUT_DIR: /app/experiments/results
+      EXPERIMENT_REPETITIONS: ${EXPERIMENT_REPETITIONS-31}
+      EXPERIMENT_WARMUPS: ${EXPERIMENT_WARMUPS-3}
+    volumes:
+      - ${EXPERIMENT_OUTPUT_DIR:-./experiments/results}:/app/experiments/results
+    entrypoint: ["python", "experiments/run.py"]

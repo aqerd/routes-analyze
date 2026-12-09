@@ -1,0 +1,61 @@
+{
+  "data_kind": "controlled_model",
+  "description": "Реальные ID и порядок остановок Екатеринбурга, искусственные времена и ID машин. Это не наблюдение работы транспорта.",
+  "departure": "2026-12-07T12:00:00+05:00",
+  "received_at": "2026-12-07T11:58:00+05:00",
+  "origin": 1833,
+  "destination": 1535,
+  "transfer_stop": 513,
+  "trips": [
+    {
+      "key": "model-84",
+      "route_id": 2306,
+      "variant_id": 4105,
+      "events": [[1833, 60], [1831, 120], [5167, 180], [516, 240], [513, 300]]
+    },
+    {
+      "key": "model-043-connection",
+      "route_id": 1492,
+      "variant_id": 3685,
+      "events": [[1833, -60], [1831, 60], [5167, 180], [516, 300], [513, 480], [1393, 600], [1357, 720], [1359, 810], [1535, 900]]
+    },
+    {
+      "key": "model-043-direct",
+      "route_id": 1492,
+      "variant_id": 3685,
+      "events": [[1833, 120], [1831, 300], [5167, 480], [516, 660], [513, 840], [1393, 1020], [1357, 1200], [1359, 1380], [1535, 1500]]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "controlled_transfer",
+      "title": "Модель: обязательная пересадка",
+      "trip_keys": ["model-84", "model-043-connection"],
+      "transfer_buffer_seconds": 120,
+      "expected": {
+        "fastest": {"found": true, "duration_seconds": 900, "transfers": 1},
+        "min-transfers": {"found": true, "duration_seconds": 900, "transfers": 1}
+      }
+    },
+    {
+      "id": "controlled_tradeoff",
+      "title": "Модель: время против пересадок",
+      "trip_keys": ["model-84", "model-043-connection", "model-043-direct"],
+      "transfer_buffer_seconds": 120,
+      "expected": {
+        "fastest": {"found": true, "duration_seconds": 900, "transfers": 1},
+        "min-transfers": {"found": true, "duration_seconds": 1500, "transfers": 0}
+      }
+    },
+    {
+      "id": "controlled_buffer_240",
+      "title": "Модель: буфер увеличен до 240 с",
+      "trip_keys": ["model-84", "model-043-connection", "model-043-direct"],
+      "transfer_buffer_seconds": 240,
+      "expected": {
+        "fastest": {"found": true, "duration_seconds": 1500, "transfers": 0},
+        "min-transfers": {"found": true, "duration_seconds": 1500, "transfers": 0}
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import os
 import ssl
 import sys
 from dataclasses import dataclass
+from datetime import timedelta
 from importlib.resources import as_file, files
 from urllib.parse import urlsplit
 
@@ -90,3 +91,39 @@ def create_http_client(configuration: Settings | None = None) -> httpx.Client:
         ),
         follow_redirects=False,
     )
+
+
+def _duration(name: str, seconds: int, *, allow_zero: bool = False) -> timedelta:
+    value = _number(name, seconds, allow_zero=allow_zero)
+    try:
+        result = timedelta(seconds=value)
+    except OverflowError:
+        raise ConfigurationError(f"{name}: слишком большое число секунд") from None
+    if not allow_zero and result <= timedelta():
+        raise ConfigurationError(f"{name}: длительность должна быть не меньше микросекунды")
+    return result
+
+
+@dataclass(frozen=True, slots=True)
+class RoutingSettings:
+    transfer_buffer: timedelta
+    horizon: timedelta
+    max_forecast_age: timedelta
+    max_context_skew: timedelta
+    max_vehicles: int
+
+    @classmethod
+    def from_env(cls) -> "RoutingSettings":
+        try:
+            max_vehicles = int(os.environ.get("ROUTING_MAX_VEHICLES", "50"))
+        except ValueError:
+            raise ConfigurationError("ROUTING_MAX_VEHICLES: требуется целое число 1..50") from None
+        if not 1 <= max_vehicles <= 50:
+            raise ConfigurationError("ROUTING_MAX_VEHICLES: требуется целое число 1..50")
+        return cls(
+            _duration("ROUTING_TRANSFER_BUFFER_SECONDS", 120, allow_zero=True),
+            _duration("ROUTING_HORIZON_SECONDS", 10800),
+            _duration("ROUTING_MAX_FORECAST_AGE_SECONDS", 120),
+            _duration("ROUTING_MAX_CONTEXT_SKEW_SECONDS", 300, allow_zero=True),
+            max_vehicles,
+        )

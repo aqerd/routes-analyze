@@ -11,3 +11,4 @@ data
 dist
 tests
 docs
+experiments/results

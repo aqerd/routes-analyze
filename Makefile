@@ -10,7 +10,9 @@ COMPOSE = $(DOCKER_COMPOSE) --env-file "$(ENV_FILE)"
 
 .PHONY: help env install run demo inspect sync stops routes route arrivals lint format \
         format-check test check build docker-build docker-config docker-help \
-        docker-run docker-demo docker-inspect docker-sync docker-stops docker-routes docker-route docker-arrivals
+        docker-run docker-demo docker-inspect docker-sync docker-stops docker-routes docker-route docker-arrivals \
+        graph plan sync-predictions docker-graph docker-plan docker-sync-predictions \
+        experiments docker-experiments
 
 help:
 	@printf '%s\n' \
@@ -20,12 +22,17 @@ help:
 	  'sync                — явный live-сбор (ROUTE_ID/STATION_ID/SERVICE_DATE из .env)' \
 	  'stops / routes      — поиск остановок / каталог маршрутов' \
 	  'route / arrivals    — варианты маршрута / прогноз остановки' \
+	  'graph / plan        — статистика графа / поиск поездки; историческое время через ARGS=--at...' \
+	  'sync-predictions    — явный сбор прогнозов машин выбранных маршрутов и остановок' \
+	  'experiments         — воспроизводимые офлайн-сравнения режимов; JSON и таблицы' \
 	  'lint / format       — Ruff check / исправление форматирования' \
 	  'format-check / test — проверка форматирования / pytest' \
 	  'check / build       — все проверки / wheel' \
 	  'docker-build / docker-config — сборка образа / проверка Compose' \
 	  'docker-help / docker-run / docker-demo / docker-inspect / docker-sync' \
 	  'docker-stops / docker-routes / docker-route / docker-arrivals' \
+	  'docker-graph / docker-plan / docker-sync-predictions' \
+	  'docker-experiments  — те же эксперименты в контейнере' \
 	  'ARGS передаёт явные аргументы, ENV_FILE выбирает dotenv-файл.' \
 	  'Примеры: make stops ARGS='\''"Драмтеатр"'\''; make sync ARGS='\''--route 2161 --station 513'\'''
 
@@ -59,6 +66,18 @@ route: | env
 
 arrivals: | env
 	$(CLI) arrivals $(ARGS)
+
+graph: | env
+	$(CLI) graph stats $(ARGS)
+
+plan: | env
+	$(CLI) plan $(ARGS)
+
+sync-predictions: | env
+	$(CLI) data sync-predictions $(ARGS)
+
+experiments: | env
+	$(RUN) python experiments/run.py $(ARGS)
 
 lint: | env
 	$(RUN) ruff check .
@@ -110,3 +129,15 @@ docker-route: | env
 
 docker-arrivals: | env
 	$(COMPOSE) run --rm app arrivals $(ARGS)
+
+docker-graph: | env
+	$(COMPOSE) run --rm app graph stats $(ARGS)
+
+docker-plan: | env
+	$(COMPOSE) run --rm app plan $(ARGS)
+
+docker-sync-predictions: | env
+	$(COMPOSE) run --rm app data sync-predictions $(ARGS)
+
+docker-experiments: | env
+	$(COMPOSE) run --rm experiments $(ARGS)

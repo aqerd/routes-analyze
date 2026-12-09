@@ -1,0 +1,12 @@
+{
+  "attempt_started_at": "2026-12-07T11:40:06.268769+00:00",
+  "retry_count": 0,
+  "max_vehicles": 6,
+  "station_ids": [
+    1833,
+    513
+  ],
+  "status": "unavailable",
+  "error": "getStationForecasts.php: ошибка соединения или тайм-аут",
+  "attempt_finished_at": "2026-12-07T11:40:08.621699+00:00"
+}
